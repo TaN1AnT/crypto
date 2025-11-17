@@ -1,0 +1,16 @@
+pandas
+numpy
+pyyaml
+scikit-learn
+lightgbm
+pandas-ta
+mlflow
+fastapi
+uvicorn[standard]
+joblib
+shap
+torch
+torchmetrics
+pydantic
+psycopg2-binary
+python-dotenv

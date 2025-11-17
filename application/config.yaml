@@ -1,0 +1,48 @@
+data:
+  source: "sqlite"                # sqlite | csv
+  sqlite_path: "data/crypto.db"
+  tz: "UTC"
+  csv_folder: "data"
+  table_candles: "candles_1m"
+  symbols: ["BTCUSDT","ETHUSDT","BNBUSDT"]  # extend to top-30
+  lookback_minutes: 360            # LSTM input window (6h)
+  horizons:
+    "1m": 1
+    "10m": 10
+    "1h": 60
+    "4h": 240
+
+fe:
+  lags: [1,5,15,30,60,120,240]
+  rolling_windows: [15,60]
+
+train:
+  test_ratio: 0.15
+  val_ratio: 0.15
+  scaler: "standard"               # standard | robust | none
+  random_state: 42
+
+lgbm:
+  num_leaves: 64
+  learning_rate: 0.03
+  n_estimators: 1200
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 150
+
+lstm:
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+  batch_size: 128
+  epochs: 35
+  lr: 1e-3
+
+serve:
+  model_dir: "models"
+  port: 8000
+  default_horizon: "1m"
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment: "forecast-agent-curated"
